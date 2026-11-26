@@ -1,6 +1,6 @@
 # Changelog
 
-## [7.0.0] - 26-Now-2026
+## [8.0.0] - 26-Now-2026
 ### Added
 - aws_elasticache
 
