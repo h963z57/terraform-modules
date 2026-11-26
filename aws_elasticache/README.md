@@ -17,6 +17,7 @@ module "elasticache" {
     {
       name                 = "shared" # Unique cache name
       engine               = "valkey" # valkey | redis | memcached
+      # network_type         = "dual_stack" # ipv4 | ipv6 | dual_stack; default: dual_stack
       # major_engine_version = "8"      # Optional; engine-specific version; default: AWS-selected
       # description          = "Shared cache" # Default: Default aws_elasticache description
 

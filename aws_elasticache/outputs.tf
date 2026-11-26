@@ -6,6 +6,7 @@ output "caches" {
     key => {
       id                  = cache.id
       name                = cache.name
+      network_type        = cache.network_type
       arn                 = cache.arn
       engine              = cache.engine
       full_engine_version = cache.full_engine_version

@@ -15,6 +15,7 @@ resource "aws_elasticache_serverless_cache" "this" {
   name = "${local.prefix}-${each.key}"
 
   engine               = each.value.engine
+  network_type         = each.value.network_type
   major_engine_version = each.value.major_engine_version
   description          = each.value.description
 

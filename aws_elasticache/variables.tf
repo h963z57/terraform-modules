@@ -39,6 +39,7 @@ variable "caches" {
   type = list(object({
     name                 = string
     engine               = string
+    network_type         = optional(string, "dual_stack")
     major_engine_version = optional(string)
 
     description = optional(
@@ -71,6 +72,7 @@ variable "caches" {
     })), [])
 
     tags = optional(map(string), {})
+
   }))
 
   default = []
@@ -82,6 +84,15 @@ variable "caches" {
     ])
 
     error_message = "Engine must be valkey, redis or memcached."
+  }
+
+  validation {
+    condition = alltrue([
+      for cache in var.caches :
+      contains(["ipv4", "ipv6", "dual_stack"], cache.network_type)
+    ])
+
+    error_message = "Network type must be ipv4, ipv6 or dual_stack."
   }
 
   validation {
