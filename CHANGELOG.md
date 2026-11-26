@@ -1,5 +1,9 @@
 # Changelog
 
+## [7.0.0] - 26-Now-2026
+### Added
+- aws_elasticache
+
 ## [7.0.0] - 17-Now-2026
 ### Added
 - cloudflare
